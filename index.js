@@ -3,6 +3,7 @@
  * @returns {number} the length of the array
  */
 function getLength(numbers) {
+  return numbers.length;
   // TODO
 }
 
@@ -11,6 +12,12 @@ function getLength(numbers) {
  * @returns {number} the sum of the numbers
  */
 function getSum(numbers) {
+  let sum = 0;
+  for (const n of numbers)
+  {sum += n;
+
+  }
+  return sum;
   // TODO
 }
 
@@ -19,6 +26,9 @@ function getSum(numbers) {
  * @returns {number} the mean of the numbers
  */
 function getMean(numbers) {
+  const length = getLength(numbers);
+  if (length === 0) return 0;
+  return getSum(numbers) / length;
   // TODO
 }
 
@@ -27,6 +37,12 @@ function getMean(numbers) {
  * @returns {number} the smallest of the numbers
  */
 function getMin(numbers) {
+  if (numbers.length === 0) return 0;
+  let min = numbers[0];
+  for (const n of numbers) {
+    if (n < min) min = n;
+  }
+  return min;
   // TODO
 }
 
@@ -35,14 +51,22 @@ function getMin(numbers) {
  * @returns {number} the largest of the numbers
  */
 function getMax(numbers) {
-  // TODO
+  if (numbers.length === 0) return 0;
+  let max = numbers[0];
+  for (const n of numbers) {
+    if (n > max) max = n;
+  }
+  return max;
 }
+  // TODO
 
 /**
  * @param {number[]} numbers an array of integers
  * @returns {number} the range of the numbers (max - min)
  */
 function getRange(numbers) {
+  if (numbers.length === 0) return 0;
+  return getMax(numbers) - getMin(numbers);
   // TODO
 }
 
@@ -51,6 +75,13 @@ function getRange(numbers) {
  * @returns {number[]} the even numbers in the array
  */
 function getEvens(numbers) {
+  const evens = [];
+  for (const n of numbers) {
+    if (n % 2 === 0) {
+      evens.push(n);
+    }
+  }
+  return evens;
   // TODO
 }
 
@@ -59,6 +90,13 @@ function getEvens(numbers) {
  * @returns {number[]} the odd numbers in the array
  */
 function getOdds(numbers) {
+  const odds = [];
+  for (const n of numbers) {
+    if (n % 2 !== 0) {
+      odds.push(n);
+    }
+  }
+  return odds;
   // TODO
 }
 
